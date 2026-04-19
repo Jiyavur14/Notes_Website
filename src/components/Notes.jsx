@@ -1,4 +1,4 @@
-function Notes({notes,setNotes}) {
+function Notes({notes,setNotes,deleteNotes}) {
   return (
     <div className="notes">
     {notes.map((note) => {
@@ -7,7 +7,7 @@ function Notes({notes,setNotes}) {
 
         <div className="head">
           <p>Note card</p>
-          <i className="fa-solid fa-trash"></i>
+          <i className="fa-solid fa-trash" onClick={(id)=>{deleteNotes(note.id)}}></i>
         </div>
 
         <div className="bodyy">

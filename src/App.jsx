@@ -27,14 +27,14 @@ function App() {
 
   const deleteNotes = (id) =>{
     setNotes((prevNotes)=>{
-      return prevNotes.filter(note.id !== id)
-    })
-  }
+      return prevNotes.filter((note) => note.id !== id)
+    });
+  };
 
   return (
     <div className="container">
       <Sidebar addNote={addNote} saveNotes={saveNotes}/>
-      <Notes notes={notes} setNotes={setNotes} />
+      <Notes notes={notes} setNotes={setNotes} deleteNotes={deleteNotes}/>
     </div>
   );
 }
