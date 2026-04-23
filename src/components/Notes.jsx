@@ -1,4 +1,4 @@
-function Notes({notes,setNotes,deleteNotes}) {
+function Notes({notes,setNotes,deleteNotes,setactiveNoteid}) {
   return (
     <div className="notes">
     {notes.map((note) => {

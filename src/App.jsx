@@ -31,10 +31,12 @@ function App() {
     });
   };
 
+  const [activeNoteid, SetactiveNoteid] = useState(null);
+
   return (
     <div className="container">
       <Sidebar addNote={addNote} saveNotes={saveNotes}/>
-      <Notes notes={notes} setNotes={setNotes} deleteNotes={deleteNotes}/>
+      <Notes notes={notes} setNotes={setNotes} deleteNotes={deleteNotes} SetactiveNoteid={SetactiveNoteid}/>
     </div>
   );
 }
