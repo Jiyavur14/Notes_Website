@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Sidebar from "./components/sidebar";
+import Sidebar from "./components/Sidebar";
 import Notes from "./components/Notes";
 import Login from "./components/Login";
 import "./App.css";
