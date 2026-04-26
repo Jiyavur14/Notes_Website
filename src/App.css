@@ -10,7 +10,9 @@
 
 .notes{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, 150px);
+    gap: 50px ;
+    justify-content: start;
     background-color: blue;
 }
 
@@ -23,15 +25,49 @@
     padding: 20px;
 }
 
-.note{
-    width: 150px;
-    height: 200px;
-    gap: 10px;
+.sidebar button{
     padding: 10px;
-    background-color: whitesmoke;
-    display: flex;
-    flex-direction:column;
-    margin: 20px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: medium;
+}
+
+.sidebar button:hover{
+    background-color: blue;
+}
+
+.headd{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headd i{
+  font-size: 1.5em;
+  background-color: white;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.note {
+  width: 150px;
+  height: 200px;
+  border-radius: 5px;
+  gap: 10px;
+  padding: 10px;
+  background-color: whitesmoke;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  z-index: 1;
+
+  transition: all 0.3s ease; /* 🔥 ADD THIS */
 }
 
 .head{
@@ -40,15 +76,98 @@
     align-items: center;
 }
 
-.note textarea{
-    flex: 1;
-    border: none;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
+.note textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+}
+
+.note.active textarea {
+  font-size: 18px;
 }
 
 .bodyy{
     flex: 1;
     display: flex;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px); /* stronger blur */
+  background: rgba(0,0,0,0.4);
+  z-index: 5;
+}
+
+.note.active {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.2); /* 🔥 scale added */
+  width: 60%;
+  height: 70%;
+  z-index: 10;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.note {
+  z-index: 1;
+}
+
+
+.head input{
+  
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+
+.login-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+.login-modal{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  z-index: 60;
+}
+
+.login{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.login input{
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ outline:none;
+}
+
+.close{
+ position:absolute;
+ top:15px;
+ right:15px;
+ cursor:pointer;
+ font-size:22px;
 }
